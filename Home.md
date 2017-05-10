@@ -1,5 +1,8 @@
 Adalah library yang bertugas memformat satu atau beberapa object agar struktur object tersebut siap digunakan di view atau respon API. Library ini mengubah `date Text` menjadi `Date`, `text Text` menjadi `Text`, `int Text` menjadi `Number`, dan `text Media` menjadi `Media`. Library ini juga bisa menghapus kolom yang tidak ingin ditampilkan pada hasil object, mengambil data kolom dari tabel lain, atau membentuk router dari properti object.
 
+1. [Types](Types)
+1. [Penggunaan](Penggunaan)
+
 Konfigurasi formatter disimpan di konfigurasi aplikasi dengan nama `formatter`, dan di bawah ini adalah struktur lengkap formatter sebuah object.
 
 ```php
