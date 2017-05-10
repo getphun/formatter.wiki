@@ -1,0 +1,61 @@
+Di bawah adalah semua type-type format yang dikenali oleh library Formatter sampai saat ini. Jika membutuhkan formatter spesial dimana type format tidak tersedia, disarankan membuat formatter sendiri yang ter-extends dari library ini.
+
+## boolean
+
+Mencoba mengubah nilai properti menjadi type `boolean`. Yaitu nilai `1`, `true`, `on`, `yes` akan mengembalikan `true`, selebihnya akan mengembalikan nilai `false`.
+
+## date
+
+Mencoba mengubah nilai properti menjadi type internal `DateTime` yang memiliki beberapa properti dan method seperti `value`, `time`, dan `format()`.
+
+## delete
+
+Menghapus properti dari object. Biasanya digunakan untuk properti `password` atau properti rahasia lainnya.
+
+## embed
+
+Mencoba memparse text input agar kemudian bisa di print dengan format embed atau video. Format type ini bisa menerima URL video seperti video youtube, dan lain-lain. Begitu properti di format, memanggil sub-properti `html` akan mengembalikan text HTML embed script.
+
+## location
+
+Mencoba memparse text input yang mengharapkan berbentuk `latitude,longitude`. Yaitu poin latitude dilanjutkan dengan koma dan dilanjutkan dengan poin longitude. Properti dengan type ini kemudian memiliki sub-properti `html` yang akan mengembalikan text HTML embed script. Type format ini membutuhkan module `setting` yang menyimpan informasi data google map api key ( `google_map_api_key` ).
+
+## media
+
+Mencoba mengubah nilai input menjadi object `Media` yang mana kemudian akan memiliki magic properti untuk mengeset ukuran file gambar. Contohnya dengan perintah `$movie->cover->_100x100` akan membentuk URL yang mengarah ke file cover dengan ukuran 100x100 pixel.
+
+## media-list
+
+Hampir sama dengan type `media`, hanya saja data yang diinput mengharapkan daftar media gambar yang dipisahkan dengan koma.
+
+## number
+
+Adalah type yang akan mengubah nilai input menjadi type `Number` yang memiliki sub-properti format untuk memformat nilai number. Contohnya `$this->pageviews->format()`.
+
+## text
+
+Adalah type yang mengubah nilai input menjadi type `Text` yang memiliki beberapa method seperti `chars()`, `words()`, dan properti `value`, `safe`, dan `clean`.
+
+## chain
+
+Adalah type yang bertugas mengambil data dari eksternal tabel yang digabungkan dengan tabel chain. Beberapa contoh penggunaan type ini adalah pada `movie_category` yang dihubungkan dengan tabel `movie_category_chain`. Hal ini karena satu movie mungkin memiliki beberapa category, dan `movie_category_chain` lah yang menghubungkan keduanya. Type ini menerima opsi `field` yang menentukan jika hanya ingin mengambil satu properti dari object eksternal ( ex: `movie_category` ). Type ini juga menerima opsi `format` untuk memformat object yang didapat dari tabel eksternal.
+
+## enum
+
+Adalah type yang mencoba mengambil nilai label dari opsi yang disediakan oleh form field.
+
+## join
+
+Adalah type yang menggabungkan field-field object dengan string lainnya.
+
+## object
+
+Adalah type yang mengambil data dari eksternal tabel dimana id row tabel external adalah nilai dari properti object itu sendiri. Contoh penggunaan type ini adalah pada saat pengambilan data user pada object movie dimana object movie memiliki properti `user` yang menyimpan informasi user id. Sama seperti type `chain`, type ini juga menerima opsi `field` untuk mengambil hanya satu properti object external saja. Type ini juga menerima opsi `format` untuk memformat object yang didapat dari tabel eksternal.
+
+## partial
+
+Adalah type yang mengambil data dari eksternal tabel yang biasanya adalah data partial dari object utama. Type ini mengambil data dari tabel lain dimana penghubung antar tabel berada di tabel eksternal.
+
+## router
+
+Adalah type yang menggenerasi URL dari data router.
