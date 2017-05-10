@@ -68,7 +68,7 @@ return [
                     'type'      => 'text'               // optional
                 ],
                 'format'    => 'movie-about'            // optional
-            ]
+            ],
             
             'page'      => [
                 'type'      => 'router',
@@ -81,4 +81,27 @@ return [
 ];
 ```
 
-Keterangan masing-masing type bisa dilihat di bagian [Types](Types). Cara penggunaanya dari kontroler bisa dibaca lebih lanjut di [Penggunaan](Penggunaan).
+Keterangan masing-masing type bisa dilihat di bagian [Types](Types).
+
+Pada dasarnya, library ini bisa digunakan darimana saja. Tapi sebagian besar kondisi, developer membutuhkan library ini di kontroler. Cara penggunaan nya adalah sebagai berikut:
+
+```php
+<?php
+
+...
+public function indexAction(){
+    
+    // Mengambil semua movie dengan nama memiliki teks marvel
+    $movies = \Movie\Model\Movie::get([name LIKE '%marvel%']);
+    if($movies)
+        $movies = \Formatter::formatMany('movie', $movies, false, true);
+
+    // Mengambil satu film dengan id 10
+    $movie = \Movie\Model\Movie::get(10, false);
+    if($movie)
+        $movie = \Formatter::format('movie', $movie, false, true);
+}
+...
+```
+
+Cara penggunaan formatter dan parameternya bisa dilihat lebih lengkap di [Penggunaan](Penggunaan).
