@@ -1,5 +1,21 @@
 Di bawah adalah semua type-type format yang dikenali oleh library Formatter sampai saat ini. Jika membutuhkan formatter spesial dimana type format tidak tersedia, disarankan membuat formatter sendiri yang ter-extends dari library ini.
 
+1. [boolean](#boolean)
+1. [date](#date)
+1. [delete](#delete)
+1. [embed](#embed)
+1. [location](#location)
+1. [media](#media)
+1. [media-list](#media-list)
+1. [number](#number)
+1. [text](#text)
+1. [chain](#chain)
+1. [enum](#enum)
+1. [join](#join)
+1. [object](#object)
+1. [partial](#partial)
+1. [router](#router)
+
 ## boolean
 
 Mencoba mengubah nilai properti menjadi type `boolean`. Yaitu nilai `1`, `true`, `on`, `yes` akan mengembalikan `true`, selebihnya akan mengembalikan nilai `false`.
@@ -35,6 +51,12 @@ Adalah type yang akan mengubah nilai input menjadi type `Number` yang memiliki s
 ## text
 
 Adalah type yang mengubah nilai input menjadi type `Text` yang memiliki beberapa method seperti `chars()`, `words()`, dan properti `value`, `safe`, dan `clean`.
+
+1. `chars(x)` Mengambil x karakter dari properti `_clean`.
+1. `words(x)` Mengambil x kata dari properti `_clean`.
+1. `value` Mengambil nilai original text.
+1. `safe` Mengambil nilai original text setelah di htmlspecialchars.
+1. `clean` Mengambil nilai original text setelah penghilangan tag HTML.
 
 ## chain
 
