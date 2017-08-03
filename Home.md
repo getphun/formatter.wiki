@@ -24,6 +24,12 @@ return [
             'pageviews' => 'number',
             'preface'   => 'text',
 
+            'credits'   => [
+                'type'      => 'multiple-object',
+                'separator' => ',',
+                'model'     => 'User\\Model\\User'
+            ],
+
             'category'  => [
                 'type'      => 'chain',
                 'model'     => 'Movie\\Model\\MovieCategory',
