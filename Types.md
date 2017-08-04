@@ -8,6 +8,7 @@ Di bawah adalah semua type-type format yang dikenali oleh library Formatter samp
 1. [media](#media)
 1. [media-list](#media-list)
 1. [multiple-object](#multiple-object)
+1. [multiple-enum](#multiple-enum)
 1. [number](#number)
 1. [text](#text)
 1. [chain](#chain)
@@ -83,6 +84,21 @@ Adalah format untuk mengambil beberapa object dari tabel lain, dimana nilai dari
     'separator' => ',',
     'model'     => 'Movie\\Model\\MovieVendor',
     'format'    => 'movie-vendor' // optional
+]
+```
+
+## multiple-enum
+
+Adalah format untuk mengambil beberapa nilai enum dari form lain, dimana nilai dari object utama adalah string list enum yang dipisahkan oleh suatu karakter.
+
+```php
+'rating' => [
+    'type'      => 'multiple-enum',
+    'separator' => ',',
+    'form' => [
+        'name'  => 'movie-rating',
+        'field' => 'rating'
+    ]
 ]
 ```
 
