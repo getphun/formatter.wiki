@@ -1,21 +1,22 @@
 Di bawah adalah semua type-type format yang dikenali oleh library Formatter sampai saat ini. Jika membutuhkan formatter spesial dimana type format tidak tersedia, disarankan membuat formatter sendiri yang ter-extends dari library ini.
 
 1. [boolean](#boolean)
+1. [chain](#chain)
 1. [date](#date)
 1. [delete](#delete)
 1. [embed](#embed)
+1. [enum](#enum)
+1. [join](#join)
 1. [location](#location)
 1. [media](#media)
 1. [media-list](#media-list)
-1. [multiple-object](#multiple-object)
 1. [multiple-enum](#multiple-enum)
+1. [multiple-object](#multiple-object)
+1. [multiple-text](#multiple-text)
 1. [number](#number)
-1. [text](#text)
-1. [chain](#chain)
-1. [enum](#enum)
-1. [join](#join)
 1. [object](#object)
 1. [partial](#partial)
+1. [text](#text)
 1. [router](#router)
 
 ## boolean
@@ -99,6 +100,17 @@ Adalah format untuk mengambil beberapa nilai enum dari form lain, dimana nilai d
         'name'  => 'movie-rating',
         'field' => 'rating'
     ]
+]
+```
+
+## multiple-text
+
+Adalah type yang akan menjadikan nilai string field menjadi array text yang dipisahkan oleh suatu pemisah. Nilai `separator` `PHP_EOL` adalah nilai spesial dimana semua karakter new line dari semua os ( `\n`, `\r\n`, `\r` ) akan disama ratakan.
+
+```php
+'close_to' => [
+    'type' => 'multiple-text',
+    'separator' => 'PHP_EOL'
 ]
 ```
 
