@@ -7,6 +7,7 @@ Di bawah adalah semua type-type format yang dikenali oleh library Formatter samp
 1. [embed](#embed)
 1. [enum](#enum)
 1. [join](#join)
+1. [json](#join)
 1. [location](#location)
 1. [media](#media)
 1. [media-list](#media-list)
@@ -170,6 +171,10 @@ Adalah type yang mencoba mengambil nilai label dari opsi yang disediakan oleh fo
     ]
 ]
 ```
+
+## json
+
+Adalah type untuk menjadikan json string menjadi php object array.
 
 ## join
 
