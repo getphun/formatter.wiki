@@ -91,12 +91,16 @@ Adalah format untuk mengambil beberapa object dari tabel lain, dimana nilai dari
 
 ## multiple-enum
 
-Adalah format untuk mengambil beberapa nilai enum dari form lain, dimana nilai dari object utama adalah string list enum yang dipisahkan oleh suatu karakter.
+Adalah format untuk mengambil beberapa nilai enum dari form lain atau dari opsi yang disediakan, di mana nilai dari object utama adalah string list enum yang dipisahkan oleh suatu karakter.
 
 ```php
 'rating' => [
     'type'      => 'multiple-enum',
     'separator' => ',',
+    'options' => [
+        1 => 'Lorem',
+        2 => 'Ipsum'
+    ],
     'form' => [
         'name'  => 'movie-rating',
         'field' => 'rating'
@@ -160,11 +164,15 @@ Adalah type yang bertugas mengambil data dari eksternal tabel yang digabungkan d
 
 ## enum
 
-Adalah type yang mencoba mengambil nilai label dari opsi yang disediakan oleh form field.
+Adalah type yang mencoba mengambil nilai label dari opsi yang disediakan oleh form field atau opsi yang disediakan, jika property `form` ada, maka opsi akan diambil dari form, jika tidak ada dan property `options` ada, maka nilai dari property tersebut yang akan digunakan.
 
 ```php
 'status'      => [
     'type'      => 'enum',
+    'options' => [
+        1 => 'Lorem',
+        2 => 'Ipsum'
+    ],
     'form'      => [
         'name'      => 'movie',
         'field'     => 'type'
