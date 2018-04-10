@@ -68,7 +68,7 @@ $fetch = [
 Data yang dihasilkan dari bentuk fetch seperti diatas kurang lebih menjadi seperti di bawah:
 
 ```php
-$movie = Formatter::format('movie', $movie $fetch);
+$movie = Formatter::format('movie', $movie, $fetch);
 // [
 //     ...
 //     'category' => [
