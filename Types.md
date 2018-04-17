@@ -6,6 +6,7 @@ Di bawah adalah semua type-type format yang dikenali oleh library Formatter samp
 1. [delete](#delete)
 1. [embed](#embed)
 1. [enum](#enum)
+1. [handler](#handler)
 1. [join](#join)
 1. [json](#join)
 1. [location](#location)
@@ -50,6 +51,18 @@ Mencoba memparse text input agar kemudian bisa di print dengan format embed atau
 
 ```php
 'video' => 'embed'
+```
+
+## handler
+
+Mengambil data dengan memanggil `class::method` yang tersedia. Format type ini akan dipanggil satu per satu.
+
+```php
+'product' => [
+    'type' => 'handler',
+    'class' => 'NameSpace\\Class',
+    'method' => 'staticMethod'
+]
 ```
 
 ## location
