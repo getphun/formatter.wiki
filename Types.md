@@ -7,6 +7,7 @@ Di bawah adalah semua type-type format yang dikenali oleh library Formatter samp
 1. [embed](#embed)
 1. [enum](#enum)
 1. [handler](#handler)
+1. [inject](#inject)
 1. [join](#join)
 1. [json](#join)
 1. [location](#location)
@@ -191,6 +192,18 @@ Adalah type yang mencoba mengambil nilai label dari opsi yang disediakan oleh fo
         'field'     => 'type'
     ]
 ]
+```
+
+## inject
+
+Adalah type untuk menambahkan satu kolom pada object dengan mengambil data dari suatu callback.
+
+```php
+'non_exists_field' => [
+    'type' => 'inject',
+    'class' => 'Class',
+    'method' => 'method'
+],
 ```
 
 ## json
